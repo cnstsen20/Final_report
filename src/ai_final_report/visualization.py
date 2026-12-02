@@ -1,5 +1,3 @@
-
-
 """Visualization functions for SVD analysis."""
 
 from pathlib import Path

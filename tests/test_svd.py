@@ -1,8 +1,8 @@
-
 """Tests for singular value decomposition functions."""
 
 import numpy as np
 import pytest
+from numpy.typing import NDArray
 
 from ai_final_report.svd import (
     calculate_explained_variance,
@@ -13,42 +13,50 @@ from ai_final_report.svd import (
 
 
 @pytest.fixture
-def sample_matrix():
+def sample_matrix() -> NDArray[np.float64]:
     """Provide a simple matrix with known singular values."""
-    return np.array([
-        [4.0, 0.0],
-        [0.0, 3.0],
-    ])
+    return np.array(
+        [
+            [4.0, 0.0],
+            [0.0, 3.0],
+        ]
+    )
 
 
-def test_compute_svd(sample_matrix) -> None:
+def test_compute_svd(
+    sample_matrix: NDArray[np.float64],
+) -> None:
     """Check whether the singular values are correct."""
-    U, s, Vt = compute_svd(sample_matrix)
+    _, s, _ = compute_svd(sample_matrix)
 
     np.testing.assert_allclose(s, [4.0, 3.0])
 
 
-def test_full_reconstruction(sample_matrix) -> None:
+def test_full_reconstruction(
+    sample_matrix: NDArray[np.float64],
+) -> None:
     """Check reconstruction using all components."""
     U, s, Vt = compute_svd(sample_matrix)
 
     reconstructed = reconstruct_image(U, s, Vt, 2)
 
-    np.testing.assert_allclose(
-        reconstructed, sample_matrix, atol=1e-12
-    )
+    np.testing.assert_allclose(reconstructed, sample_matrix, atol=1e-12)
 
 
-def test_rank_one_reconstruction(sample_matrix) -> None:
+def test_rank_one_reconstruction(
+    sample_matrix: NDArray[np.float64],
+) -> None:
     """Check reconstruction using only one component."""
     U, s, Vt = compute_svd(sample_matrix)
 
     reconstructed = reconstruct_image(U, s, Vt, 1)
 
-    expected = np.array([
-        [4.0, 0.0],
-        [0.0, 0.0],
-    ])
+    expected = np.array(
+        [
+            [4.0, 0.0],
+            [0.0, 0.0],
+        ]
+    )
 
     np.testing.assert_allclose(reconstructed, expected)
 
@@ -64,20 +72,22 @@ def test_explained_variance() -> None:
     assert np.sum(ratios) == pytest.approx(1.0)
 
 
-def test_reconstruction_error(sample_matrix) -> None:
+def test_reconstruction_error(
+    sample_matrix: NDArray[np.float64],
+) -> None:
     """Check the relative reconstruction error."""
     U, s, Vt = compute_svd(sample_matrix)
 
     reconstructed = reconstruct_image(U, s, Vt, 1)
 
-    error = calculate_reconstruction_error(
-        sample_matrix, reconstructed
-    )
+    error = calculate_reconstruction_error(sample_matrix, reconstructed)
 
     assert error == pytest.approx(0.6)
 
 
-def test_error_decreases(sample_matrix) -> None:
+def test_error_decreases(
+    sample_matrix: NDArray[np.float64],
+) -> None:
     """Check whether adding components reduces the error."""
     U, s, Vt = compute_svd(sample_matrix)
 
@@ -94,7 +104,9 @@ def test_error_decreases(sample_matrix) -> None:
     assert error_k2 < error_k1
 
 
-def test_error_contribution_relationship(sample_matrix) -> None:
+def test_error_contribution_relationship(
+    sample_matrix: NDArray[np.float64],
+) -> None:
     """Check the relationship between error and contribution."""
     U, s, Vt = compute_svd(sample_matrix)
 
@@ -102,9 +114,7 @@ def test_error_contribution_relationship(sample_matrix) -> None:
 
     reconstructed = reconstruct_image(U, s, Vt, 1)
 
-    error = calculate_reconstruction_error(
-        sample_matrix, reconstructed
-    )
+    error = calculate_reconstruction_error(sample_matrix, reconstructed)
 
     expected_error = np.sqrt(1 - ratios[0])
 
@@ -112,7 +122,10 @@ def test_error_contribution_relationship(sample_matrix) -> None:
 
 
 @pytest.mark.parametrize("k", [0, -1, 3])
-def test_invalid_k(sample_matrix, k: int) -> None:
+def test_invalid_k(
+    sample_matrix: NDArray[np.float64],
+    k: int,
+) -> None:
     """Check whether invalid component counts raise an error."""
     U, s, Vt = compute_svd(sample_matrix)
 

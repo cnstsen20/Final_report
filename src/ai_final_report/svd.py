@@ -1,5 +1,3 @@
-
-
 """Singular value decomposition and reconstruction functions."""
 
 import numpy as np
@@ -25,9 +23,7 @@ def reconstruct_image(
 ) -> NDArray[np.float64]:
     """Reconstruct an image using the first k components."""
     if not 1 <= k <= len(s):
-        raise ValueError(
-            "k must be between 1 and the number of singular values."
-        )
+        raise ValueError("k must be between 1 and the number of singular values.")
 
     return (U[:, :k] * s[:k]) @ Vt[:k, :]
 
@@ -40,9 +36,7 @@ def calculate_explained_variance(
     total = np.sum(squared_s)
 
     if total == 0:
-        raise ValueError(
-            "The total squared singular value must be positive."
-        )
+        raise ValueError("The total squared singular value must be positive.")
 
     return squared_s / total
 
@@ -55,10 +49,6 @@ def calculate_reconstruction_error(
     denominator = np.linalg.norm(original)
 
     if denominator == 0:
-        raise ValueError(
-            "The original matrix must have a nonzero norm."
-        )
+        raise ValueError("The original matrix must have a nonzero norm.")
 
-    return float(
-        np.linalg.norm(original - reconstructed) / denominator
-    )
+    return float(np.linalg.norm(original - reconstructed) / denominator)

@@ -1,4 +1,3 @@
-
 """Tests for image preprocessing functions."""
 
 import numpy as np
@@ -40,16 +39,10 @@ def test_convert_to_grayscale_shape() -> None:
 
 def test_convert_to_grayscale_values() -> None:
     """Check the grayscale conversion of RGB pixels."""
-    image = np.array(
-        [[[1.0, 0.0, 0.0],
-          [0.0, 1.0, 0.0],
-          [0.0, 0.0, 1.0]]]
-    )
+    image = np.array([[[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]]])
 
     result = convert_to_grayscale(image)
 
-    expected = np.array(
-        [[0.2126, 0.7152, 0.0722]]
-    )
+    expected = np.array([[0.2126, 0.7152, 0.0722]])
 
     np.testing.assert_allclose(result, expected)

@@ -1,4 +1,3 @@
-
 """Run the SVD image compression analysis."""
 
 from pathlib import Path
@@ -44,18 +43,14 @@ def main() -> None:
     ratios = calculate_explained_variance(s)
     cumulative = np.cumsum(ratios)
 
-    error = calculate_reconstruction_error(
-        gray_image, reconstructed
-    )
+    error = calculate_reconstruction_error(gray_image, reconstructed)
 
     # 6. Reconstruct the color image
     channels = []
 
     for channel in range(3):
         U_c, s_c, Vt_c = compute_svd(image[:, :, channel])
-        reconstructed_c = reconstruct_image(
-            U_c, s_c, Vt_c, k
-        )
+        reconstructed_c = reconstruct_image(U_c, s_c, Vt_c, k)
         channels.append(reconstructed_c)
 
     reconstructed_color = np.stack(channels, axis=-1)
@@ -98,10 +93,7 @@ def main() -> None:
     # 8. Print evaluation results
     print(f"Image shape: {gray_image.shape}")
     print(f"Number of components: {k}")
-    print(
-        f"Cumulative contribution: "
-        f"{cumulative[k - 1] * 100:.4f}%"
-    )
+    print(f"Cumulative contribution: {cumulative[k - 1] * 100:.4f}%")
     print(f"Relative reconstruction error: {error:.6f}")
     print(f"Results saved to: {output_dir.resolve()}")
 

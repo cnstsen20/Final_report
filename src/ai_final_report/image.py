@@ -1,5 +1,3 @@
-
-
 """Image loading and preprocessing functions."""
 
 import numpy as np
