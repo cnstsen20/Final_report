@@ -11,6 +11,11 @@ from ai_final_report.image import (
     load_image,
     normalize_image,
 )
+from ai_final_report.results import (
+    save_config,
+    save_metrics,
+    save_singular_values,
+)
 from ai_final_report.svd import (
     calculate_explained_variance,
     calculate_reconstruction_error,
@@ -123,7 +128,26 @@ def main() -> None:
         ratios,
         output_dir / "contribution_ratios.png",
     )
+    # Save numerical results and analysis settings
+    save_singular_values(
+        s,
+        ratios,
+        output_dir / "singular_values.csv",
+    )
 
+    save_metrics(
+        k,
+        float(cumulative[k - 1]),
+        error,
+        output_dir / "metrics.csv",
+    )
+
+    save_config(
+        k,
+        image.shape,
+        args.no_show,
+        output_dir / "config.json",
+    )
     # 8. Print evaluation results
     print(f"Image shape: {gray_image.shape}")
     print(f"Number of components: {k}")
