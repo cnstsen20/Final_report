@@ -24,7 +24,7 @@ from ai_final_report.visualization import (
 )
 
 
-def main():
+def main() -> None:
     # 1. Set analysis parameters
     k = 10
     output_dir = Path("outputs")

@@ -1,11 +1,20 @@
 
+
 """Visualization functions for SVD analysis."""
+
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
+from matplotlib.figure import Figure
+from numpy.typing import NDArray
 
 
-def plot_image(image, title, save_path=None):
+def plot_image(
+    image: NDArray[np.float64],
+    title: str,
+    save_path: str | Path | None = None,
+) -> Figure:
     """Display and optionally save an image."""
     fig, ax = plt.subplots()
 
@@ -23,7 +32,10 @@ def plot_image(image, title, save_path=None):
     return fig
 
 
-def plot_singular_values(s, save_path=None):
+def plot_singular_values(
+    s: NDArray[np.float64],
+    save_path: str | Path | None = None,
+) -> Figure:
     """Plot singular values."""
     fig, ax = plt.subplots()
 
@@ -42,7 +54,10 @@ def plot_singular_values(s, save_path=None):
     return fig
 
 
-def plot_contribution_ratio(ratios, save_path=None):
+def plot_contribution_ratio(
+    ratios: NDArray[np.float64],
+    save_path: str | Path | None = None,
+) -> Figure:
     """Plot individual and cumulative contribution ratios."""
     fig, ax = plt.subplots()
 
