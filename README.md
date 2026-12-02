@@ -267,3 +267,23 @@ originalディレクトリはRuffの対象から除外している。
   https://docs.pytest.org/
 - Ruff:
   https://docs.astral.sh/ruff/
+
+
+## 14. ライセンス
+
+本プロジェクトは、NumPy公式チュートリアル
+「Linear algebra on n-dimensional arrays」をもとに
+改変・改善を行ったものである。
+
+Original source:
+https://github.com/numpy/numpy-tutorials/blob/main/content/tutorial-svd.md
+
+Copyright (c) 2005-2023, NumPy Developers.
+
+元コードはBSD 3-Clause Licenseに基づいて公開されている。
+元コードの著作権表示およびライセンス条文は
+LICENSE.txtに保持している。
+
+本プロジェクトでは、講義課題としてモジュール化、
+型ヒントの追加、自動テスト、コード品質の改善、
+解析条件および結果の保存機能の追加などを行った。
