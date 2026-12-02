@@ -1,5 +1,6 @@
 """Run the SVD image compression analysis."""
 
+import argparse
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -23,15 +24,48 @@ from ai_final_report.visualization import (
 )
 
 
+def parse_args() -> argparse.Namespace:
+    """Parse command-line arguments."""
+    parser = argparse.ArgumentParser(description="SVD image compression analysis.")
+
+    parser.add_argument(
+        "--k",
+        type=int,
+        default=10,
+        help="Number of singular components (default: 10).",
+    )
+
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("outputs"),
+        help="Directory for analysis results.",
+    )
+
+    parser.add_argument(
+        "--no-show",
+        action="store_true",
+        help="Save figures without displaying them.",
+    )
+
+    return parser.parse_args()
+
+
 def main() -> None:
     # 1. Set analysis parameters
-    k = 10
-    output_dir = Path("outputs")
-    output_dir.mkdir(parents=True, exist_ok=True)
+    args = parse_args()
+    k = args.k
+
+    output_dir = args.output_dir / f"k_{k}"
 
     # 2. Load and preprocess the image
     image = normalize_image(load_image())
     gray_image = convert_to_grayscale(image)
+
+    if not 1 <= k <= min(gray_image.shape):
+        raise SystemExit(f"k must be between 1 and {min(gray_image.shape)}.")
+
+    output_dir.mkdir(parents=True, exist_ok=True)
 
     # 3. Compute SVD
     U, s, Vt = compute_svd(gray_image)
@@ -97,7 +131,10 @@ def main() -> None:
     print(f"Relative reconstruction error: {error:.6f}")
     print(f"Results saved to: {output_dir.resolve()}")
 
-    plt.show()
+    if not args.no_show:
+        plt.show()
+
+    plt.close("all")
 
 
 if __name__ == "__main__":
